@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs'
+import { copyFileSync, readFileSync } from 'fs'
 import { resolve } from 'path'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
@@ -18,6 +18,15 @@ export default defineConfig({
       exclude: ['src/**/*.spec.ts'],
       // One declaration file per entry: no relative imports, so `nodenext` consumers resolve them too.
       bundleTypes: true,
+      // A `require()` host under node16 reads `.d.ts` as ESM (the package is `"type": "module"`)
+      // and reports "Masquerading as ESM". The rolled files import nothing relative, so a copy
+      // named `.d.cts` is the CommonJS declaration.
+      afterBuild: () => {
+        for (const entry of ['index', 'vue']) {
+          const dist = resolve(import.meta.dirname, 'dist', entry)
+          copyFileSync(`${dist}.d.ts`, `${dist}.d.cts`)
+        }
+      },
     }),
   ],
   build: {
