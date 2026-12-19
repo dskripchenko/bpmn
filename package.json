@@ -43,20 +43,30 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./vue": {
-      "types": "./dist/vue.d.ts",
-      "import": "./dist/vue.mjs",
-      "require": "./dist/vue.cjs"
+      "import": {
+        "types": "./dist/vue.d.ts",
+        "default": "./dist/vue.mjs"
+      },
+      "require": {
+        "types": "./dist/vue.d.cts",
+        "default": "./dist/vue.cjs"
+      }
     },
     "./style.css": "./dist/style.css",
     "./package.json": "./package.json"
   },
   "sideEffects": [
-    "*.css"
+    "**/*.css"
   ],
   "files": [
     "dist",
@@ -69,6 +79,7 @@
     "test:watch": "vitest",
     "lint": "eslint src tests scripts",
     "typecheck": "tsc --noEmit && vue-tsc --noEmit -p tsconfig.vue.json",
+    "check:package": "publint && attw --pack . --profile node16 --exclude-entrypoints style.css",
     "changeset": "changeset",
     "release": "pnpm build && changeset publish",
     "check:browser": "node scripts/browser-check.mjs && node scripts/editor-check.mjs",
@@ -76,25 +87,27 @@
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "@dskripchenko/ui": "^1.17.0",
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@changesets/cli": "^3.2.0",
+    "@dskripchenko/ui": "^1.67.3",
     "@eslint/js": "^10.0.1",
-    "@microsoft/api-extractor": "^7.59.4",
-    "@types/node": "^22.20.5",
-    "@vitejs/plugin-vue": "^6.0.10",
-    "@vue/test-utils": "^2.5.1",
-    "eslint": "^10.13.0",
+    "@microsoft/api-extractor": "^7.61.1",
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.17.0",
     "jsdom": "^29.1.1",
     "lucide-vue-next": "0.460.0",
     "playwright": "1.64.1",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.0",
-    "vite": "^8.3.5",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
     "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.0.5",
-    "vue": "^3.5.44",
-    "vue-tsc": "^3.3.13"
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.3"
   },
   "peerDependencies": {
     "@dskripchenko/ui": "^1.17.0",
