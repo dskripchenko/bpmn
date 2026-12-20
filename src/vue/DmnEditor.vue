@@ -7,7 +7,7 @@
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { UidButton, UidTooltip } from '@dskripchenko/ui'
-import { ArrowLeft, Download, Maximize, Minus, Palette, Plus, Redo2, Table, Trash2, Undo2 } from 'lucide-vue-next'
+import { ArrowLeft, Download, LocateFixed, Minus, Palette, Plus, Redo2, Table, Trash2, Undo2 } from 'lucide-vue-next'
 import { BpmnError, distanceToPath, DmnDocument, dmnSize, renderDecision, renderDmn, type Bounds, type DrdShapeType, type Point } from '../index'
 import { bpmnIcon } from './icons'
 import { resolveDmnLabels, type DmnLabels } from './dmnLabels'
@@ -886,7 +886,7 @@ defineExpose({
           <UidButton
             size="sm"
             variant="ghost"
-            :icon="Maximize"
+            :icon="LocateFixed"
             :aria-label="L.fit"
             data-control="fit"
             @click="fit(true)"
